@@ -1,0 +1,46 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.model_selection import train_test_split from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import confusion_matrix, accuracy_score from sklearn.tree import DecisionTreeClassifier
+from sklearn.ensemble import RandomForestClassifier from sklearn import metrics
+import seaborn as sns import warnings
+warnings.filterwarnings('ignore')
+
+dataset = pd.read_csv("/Users/dianamoses/Documents/MCET/Course Files/ML/ML LAB/Data/Logistic_Iris.csv")
+dataset.head 
+
+# input
+x = dataset.iloc[:, [0,1,2,3]].values x
+
+# target
+y = dataset.iloc[:, 4].values y
+
+xtrain, xtest, ytrain, ytest = train_test_split(x, y, test_size=0.25, random_state=0)
+
+
+sc = StandardScaler()
+xtrain = sc.fit_transform(xtrain) xtest = sc.transform(xtest)
+
+
+dtree= DecisionTreeClassifier() dtree.fit(xtrain, ytrain)
+
+y_pred1 = dtree.predict(xtest) print("Predicted values:") y_pred1
+Predicted values:
+acc_dtree= accuracy_score(ytest,y_pred1)*100
+print ("\n\nAccuracy using Single Decision Tree: ", acc_dtree)
+
+cm = confusion_matrix(ytest, y_pred1)
+print ("\n\n Confusion Matrix for Single Decision Tree: \n", cm)
+# Create a Random forest Classifier
+RF = RandomForestClassifier(n_estimators = 100)
+# Train the model using the training sets 
+RF.fit(xtrain, ytrain)
+y_pred2 = RF.predict(xtest) print("Predicted values:") y_pred2
+
+y_pred2 = RF.predict(xtest) print("Predicted values:") y_pred2
+Predicted values:
+acc_rf= accuracy_score(ytest,y_pred2)*100
+print ("\n\nAccuracy using Random Forest: ", acc_rf)
+cm = confusion_matrix(ytest, y_pred2)
+print ("\n\n Confusion Matrix  for Random Forest Classifier: \n", cm)
