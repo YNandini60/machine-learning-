@@ -1,0 +1,69 @@
+import numpy as nm
+import matplotlib.pyplot as mtp import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.model_selection import train_test_split 
+from sklearn.preprocessing import StandardScaler 
+from sklearn.metrics import confusion_matrix
+from matplotlib.colors import ListedColormap 
+from sklearn.preprocessing import LabelEncoder
+from sklearn.metrics import confusion_matrix, accuracy_score
+from sklearn.neighbors import KNeighborsClassifier
+
+dataset = pd.read_csv("/Users/dianamoses/Documents/MCET/Course Files/ML/ML LAB/Data/Logistic_car_data.csv")
+dataset.head 
+
+# input
+x = dataset.iloc[:, [2,3]].values x
+
+# output
+y = dataset.iloc[:, 4].values y
+
+xtrain, xtest, ytrain, ytest = train_test_split(x, y, test_size=0.25, random_state=0)
+sc = StandardScaler()
+xtrain = sc.fit_transform(xtrain) 
+xtest = sc.transform(xtest)
+
+knn = KNeighborsClassifier(n_neighbors=7)
+knn.fit(xtrain, ytrain)
+
+ypred = knn.predict(xtest) 
+print(ypred)
+
+knn.score(xtest, ytest)
+print ("\n\nAccuracy : ", accuracy_score(ytest, ypred)*100)
+
+cm = confusion_matrix(ytest, ypred)
+print ("Confusion Matrix : \n", cm)
+
+fig, ax = plt.subplots(figsize=(5, 5)) ax.imshow(cm)
+ax.grid(False)
+ax.xaxis.set(ticks=(0, 1), ticklabels=('Predicted Does not Buy car', 'Predicted Buys Car'))
+ax.yaxis.set(ticks=(0, 1), ticklabels=('Actual Does not Buy car ', 'Actual Buys Car')) 
+ax.set_ylim(1.5, -0.5)
+for i in range(2):
+  for j in range(2):
+    ax.text(j, i, cm[i, j], ha='center', va='center', color='black')
+plt.show()
+
+X_set=x y_set=y
+for i, j in enumerate(nm.unique(y_set)): 
+  plt.scatter(X_set[y_set == j, 0], X_set[y_set == j, 1],
+      c = ListedColormap(('red','green','blue'))(i), label = j)
+plt.xlim(0, 80)
+plt.ylim(0, 180000)
+plt.title('Classifier (Train set)')
+plt.xlabel('Age') 
+plt.ylabel('Annual Salary')
+plt.legend()
+plt.show()
+
+#Visulazing The Test Set X_set=xtest
+y_set=ytest
+for i, j in enumerate(nm.unique(y_set)):
+  plt.scatter(X_set[y_set == j, 0], X_set[y_set == j, 1],
+    c = ListedColormap(('red','green','blue'))(i), label = j)
+plt.title('Classifier (Test set)') 
+plt.xlabel('Age') 
+plt.ylabel('Annual Salary')
+plt.legend()
+plt.show()
